@@ -14,7 +14,7 @@
 #entry input{background:white;color:#171717;border:1px solid #aaa;margin:20px 0 12px;letter-spacing:.2em}
 #entry button{background:#171717;color:white;font:600 13px Arial;letter-spacing:.18em;border:0;cursor:pointer}
 #entry p{min-height:20px;color:#982e2e;font-size:13px}
-</style><div id="entry"><form><h1>MONCLER</h1><label for="pass">접근 비밀번호를 입력해 주세요.</label><input id="pass" type="password" required autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit">ENTER</button><p role="alert"></p><noscript>자바스크립트를 켜 주세요.</noscript></form></div><template id="storefront">
+</style><div id="entry"><form><h1>MONCLER</h1><label for="pass">접근 비밀번호를 입력해 주세요.</label><input id="pass" type="password" inputmode="numeric" required autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit">ENTER</button><p role="alert"></p><noscript>자바스크립트를 켜 주세요.</noscript></form></div><template id="storefront">
 <header>
   <div class="bar">
     <a class="browse" href="index.html?view=collection">컬렉션</a>
@@ -33,7 +33,7 @@
 <script src="product-facts.js"></script>
 <script src="shop.js"></script>
 </template><script>(()=>{
-const hash='7e0987c3f736f843c56f774177a59e20cc7878ecbf881926df7c60be31a57428', key='moncler.preview.'+hash;
+const hash='e2e733ddd9dd5bd8a16b3bfb6029ec3dbb5db1cad48487e19de81fe49bd672c5', key='moncler.preview.'+hash;
 function openStore(){
  const view=document.getElementById('storefront').content;
  const urls=Array.from(view.querySelectorAll('script'),s=>{s.remove();return s.getAttribute('src')});

@@ -8,7 +8,7 @@
 #entry input{background:white;color:#171717;border:1px solid #aaa;margin:20px 0 12px;letter-spacing:.2em}
 #entry button{background:#171717;color:white;font:600 13px Arial;letter-spacing:.18em;border:0;cursor:pointer}
 #entry p{min-height:20px;color:#982e2e;font-size:13px}
-</style><div id="entry"><form><h1>MONCLER</h1><label for="pass">접근 비밀번호를 입력해 주세요.</label><input id="pass" type="password" required autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit">ENTER</button><p role="alert"></p><noscript>자바스크립트를 켜 주세요.</noscript></form></div><template id="storefront"><header class="store-header"><div class="bar"><button class="browse" id="menuToggle" aria-expanded="false" aria-controls="departments">메뉴</button><a class="brand" href="index.html" aria-label="MONCLER 홈">MONCLER</a><div class="store-actions"><a href="index.html?view=collection#query">검색</a><button id="bag" aria-label="장바구니"></button></div><nav id="departments" aria-label="쇼핑 메뉴"></nav></div><div id="submenu" hidden></div></header>
+</style><div id="entry"><form><h1>MONCLER</h1><label for="pass">접근 비밀번호를 입력해 주세요.</label><input id="pass" type="password" inputmode="numeric" required autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit">ENTER</button><p role="alert"></p><noscript>자바스크립트를 켜 주세요.</noscript></form></div><template id="storefront"><header class="store-header"><div class="bar"><button class="browse" id="menuToggle" aria-expanded="false" aria-controls="departments">메뉴</button><a class="brand" href="index.html" aria-label="MONCLER 홈">MONCLER</a><div class="store-actions"><a href="index.html?view=collection#query">검색</a><button id="bag" aria-label="장바구니"></button></div><nav id="departments" aria-label="쇼핑 메뉴"></nav></div><div id="submenu" hidden></div></header>
 <main id="top"><section id="homeCampaign" aria-label="추천 제품"><div class="campaign collection-banner" id="banner" data-art="short-down" style="--campaign-image:url(campaigns/short-down.webp)"><img id="featurePhoto" alt="" hidden><div class="hero-copy"><h1 id="featureName">Short Down</h1><a id="featureLink" href="index.html?view=collection&amp;section=여성&amp;group=쇼트+다운">컬렉션 보기</a></div></div><div class="rail"><div id="slides" aria-label="추천 제품 선택"></div><button id="play" aria-label="배너 자동 전환 일시정지">Ⅱ</button></div></section>
 <section class="discover" id="discover" aria-labelledby="discoverTitle">
 <h2 id="discoverTitle">컬렉션 둘러보기</h2><div id="collectionTiles"></div>
@@ -23,7 +23,7 @@
 <footer><span class="brand">MONCLER</span></footer>
 <dialog id="panel" aria-label="상품 및 장바구니"><form method="dialog"><button class="close">닫기 ×</button></form><section id="body"></section></dialog>
 <script src="catalog.js"></script><script src="shop.js"></script><script src="home.js"></script></template><script>(()=>{
-const hash='7e0987c3f736f843c56f774177a59e20cc7878ecbf881926df7c60be31a57428', key='moncler.preview.'+hash;
+const hash='e2e733ddd9dd5bd8a16b3bfb6029ec3dbb5db1cad48487e19de81fe49bd672c5', key='moncler.preview.'+hash;
 function openStore(){
  const view=document.getElementById('storefront').content;
  const urls=Array.from(view.querySelectorAll('script'),s=>{s.remove();return s.getAttribute('src')});
