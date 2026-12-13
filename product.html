@@ -6,7 +6,15 @@
 <title>상품 상세 | moncler</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body><style>
+#entry{min-height:100vh;min-height:100svh;display:grid;place-items:center;background:#fafaf8;color:#151515;padding:24px;box-sizing:border-box;font:14px Arial,sans-serif}
+#entry form{width:min(340px,80vw);text-align:center;margin:0}
+#entry h1{font:700 29px Arial,sans-serif;letter-spacing:.13em;margin:0 0 42px}
+#entry input,#entry button{box-sizing:border-box;display:block;width:100%;height:52px;border-radius:0;font-size:16px;text-align:center}
+#entry input{background:white;color:#171717;border:1px solid #aaa;margin:20px 0 12px;letter-spacing:.2em}
+#entry button{background:#171717;color:white;font:600 13px Arial;letter-spacing:.18em;border:0;cursor:pointer}
+#entry p{min-height:20px;color:#982e2e;font-size:13px}
+</style><div id="entry"><form><h1>MONCLER</h1><label for="pass">접근 비밀번호를 입력해 주세요.</label><input id="pass" type="password" required autocomplete="current-password" autocapitalize="none" spellcheck="false"><button type="submit">ENTER</button><p role="alert"></p><noscript>자바스크립트를 켜 주세요.</noscript></form></div><template id="storefront">
 <header>
   <div class="bar">
     <a class="browse" href="index.html?view=collection">컬렉션</a>
@@ -24,5 +32,24 @@
 <script src="catalog.js"></script>
 <script src="product-facts.js"></script>
 <script src="shop.js"></script>
-</body>
+</template><script>(()=>{
+const hash='7e0987c3f736f843c56f774177a59e20cc7878ecbf881926df7c60be31a57428', key='moncler.preview.'+hash;
+function openStore(){
+ const view=document.getElementById('storefront').content;
+ const urls=Array.from(view.querySelectorAll('script'),s=>{s.remove();return s.getAttribute('src')});
+ document.body.replaceChildren(document.importNode(view,true));
+ for(const url of urls){const s=document.createElement('script');s.async=false;s.src=url;document.body.append(s)}
+}
+try{if(sessionStorage.getItem(key)==='yes')return openStore()}catch{}
+const form=document.querySelector('#entry form'),field=form.querySelector('input'),msg=form.querySelector('p');
+form.onsubmit=async e=>{
+ e.preventDefault();
+ try{
+ const data=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(field.value.trim()));
+ if(Array.from(new Uint8Array(data),n=>n.toString(16).padStart(2,'0')).join('')!==hash){msg.textContent='비밀번호가 맞지 않습니다. 다시 입력해 주세요.';field.select();return}
+ try{sessionStorage.setItem(key,'yes')}catch{}
+ openStore()
+ }catch{msg.textContent='보안 연결(HTTPS)에서 다시 열어 주세요.'}
+}
+})();</script></body>
 </html>
